@@ -1,6 +1,6 @@
 # Robot arm planner
 
-Drag obstacles around in the browser and compare three ways of moving a two-joint arm to a target without hitting anything. Plain JavaScript, no dependencies and no build step.
+Drag obstacles around in the browser and compare three ways of moving a two-joint arm to a target without hitting anything. Plain JavaScript, no dependencies and no build step. [Try it live](https://seanr0205.github.io/robot-arm-planner/).
 
 ![The arm on the left, its map of joint angles on the right](docs/screenshot.png)
 
