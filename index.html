@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot arm planner</title>
+<meta name="description" content="Drag the obstacles and compare three ways of moving a robot arm around them.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Robot arm planner</h1>
+    <p>Get the tip of the arm to the green target without touching anything. Drag the target, the obstacles or the tip.</p>
+  </header>
+
+  <div class="bar">
+    <div class="choices" role="radiogroup" aria-label="Planner">
+      <label><input type="radio" name="planner" value="astar" checked><span>A*</span></label>
+      <label><input type="radio" name="planner" value="rrt"><span>RRT*</span></label>
+      <label><input type="radio" name="planner" value="ik"><span>Gradient IK</span></label>
+    </div>
+    <button id="play">Move the arm</button>
+    <button id="shuffle" class="quiet">New scene</button>
+  </div>
+
+  <div class="views">
+    <figure>
+      <canvas id="world" width="560" height="560" aria-label="The arm, obstacles and target"></canvas>
+      <figcaption>What you see: the arm and the obstacles.</figcaption>
+    </figure>
+    <figure>
+      <canvas id="map" width="560" height="560" aria-label="Map of joint angles"></canvas>
+      <figcaption>What the planner sees: shoulder angle across, elbow angle up. Dark areas are poses that hit something. The edges join up, so a route can leave one side and return on the other.</figcaption>
+    </figure>
+  </div>
+
+  <table>
+    <thead><tr><th>Planner</th><th>Result</th><th>Joint travel</th><th>Time</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+  <p class="note"><b>A*</b> searches a 3-degree grid of joint angles. <b>RRT*</b> grows a random tree and keeps shortening it. <b>Gradient IK</b> just pulls the tip straight towards the target, so it is quick but gets stuck behind obstacles.</p>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
